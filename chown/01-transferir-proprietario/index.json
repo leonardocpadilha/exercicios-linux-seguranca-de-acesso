@@ -1,10 +1,10 @@
-
 {
   "title": "chown - Transferência de propriedade",
   "description": "Exercício básico de alteração de proprietário de arquivos no Linux.",
   "details": {
     "intro": {
-      "text": "intro.md"
+      "text": "intro.md",
+      "background": "background.sh"
     },
     "steps": [
       {
@@ -15,8 +15,7 @@
     ],
     "finish": {
       "text": "finish.md"
-    },
-    "background": "background.sh"
+    }
   },
   "backend": {
     "imageid": "ubuntu"
