@@ -3,7 +3,8 @@
   "description": "Corrija a propriedade do arquivo anotacoes.txt para a estagiária Carla.",
   "details": {
     "intro": {
-      "text": "intro.md"
+      "text": "intro.md",
+      "background": "background.sh"
     },
     "steps": [
       {
@@ -14,8 +15,7 @@
     ],
     "finish": {
       "text": "finish.md"
-    },
-    "background": "background.sh"
+    }
   },
   "environment": {
     "uilayout": "terminal-pass",
