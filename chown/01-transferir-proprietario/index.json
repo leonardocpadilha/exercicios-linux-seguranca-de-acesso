@@ -1,21 +1,23 @@
 {
-  "title": "chown - Transferência de propriedade",
-  "description": "Exercício básico de alteração de proprietário de arquivos no Linux.",
+  "title": "SP 1 - Transferir Proprietário de Arquivo",
+  "description": "Corrija a propriedade do arquivo anotacoes.txt para a estagiária Carla.",
   "details": {
-    "intro": {
-      "text": "intro.md",
-      "background": "background.sh"
-    },
     "steps": [
       {
-        "title": "Situação-problema 1",
+        "title": "Ajuste de Proprietário",
         "text": "step1.md",
         "verify": "verify.sh"
       }
     ],
+    "intro": {
+      "text": "intro.md"
+    },
     "finish": {
       "text": "finish.md"
     }
+  },
+  "environment": {
+    "uilayout": "terminal-pass"
   },
   "backend": {
     "imageid": "ubuntu"

@@ -1,0 +1,1 @@
+Você avançou na rotina do suporte técnico da UTFPR e agora ficou encarregado de reestruturar os diretórios compartilhados do servidor de arquivos. O coordenador da equipe solicitou ajustes na propriedade e no grupo de pastas que contêm múltiplos arquivos e subdiretórios.

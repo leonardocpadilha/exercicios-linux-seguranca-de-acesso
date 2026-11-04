@@ -4,4 +4,4 @@ Neste cenário, você irá trabalhar com o comando `chown`, utilizado para alter
 
 Você assumirá o papel de um técnico de TI da UTFPR, responsável por auxiliar na organização e manutenção dos arquivos utilizados pela comunidade acadêmica.
 
-Durante a atividade, você deverá analisar a propriedade de um arquivo, identificar o problema apresentado e realizar a alteração necessária para que a usuária Carla possa administrar suas anotações.
+Durante as atividades, você deverá analisar a propriedade de um arquivo, identificar o problema apresentado e realizar as alterações necessárias.
