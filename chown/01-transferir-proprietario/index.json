@@ -2,6 +2,9 @@
   "title": "SP 1 - Transferir Proprietário de Arquivo",
   "description": "Corrija a propriedade do arquivo anotacoes.txt para a estagiária Carla.",
   "details": {
+    "intro": {
+      "text": "intro.md"
+    },
     "steps": [
       {
         "title": "Ajuste de Proprietário",
@@ -9,19 +12,16 @@
         "verify": "verify.sh"
       }
     ],
-    "intro": {
-      "text": "intro.md"
-    },
     "finish": {
       "text": "finish.md"
-    }
+    },
+    "background": "background.sh"
   },
   "environment": {
     "uilayout": "terminal-pass",
     "showwait": true
   },
   "backend": {
-    "imageid": "ubuntu",
-    "background": "background.sh"
+    "imageid": "ubuntu"
   }
 }
