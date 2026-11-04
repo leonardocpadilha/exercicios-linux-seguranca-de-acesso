@@ -10,29 +10,33 @@
     },
     "steps": [
       {
-        "title": "SP 1 - Transferir proprietário",
         "text": "steps/01-transferir-proprietario/step.md",
-        "verify": "steps/01-transferir-proprietario/verify.sh"
+        "verify": "steps/01-transferir-proprietario/verify.sh",
+        "finish": "steps/01-transferir-proprietario/finish.md"
       },
       {
         "title": "SP 2 - Alterar proprietário e grupo",
         "text": "steps/02-alterar-proprietario-grupo/step.md",
-        "verify": "steps/02-alterar-proprietario-grupo/verify.sh"
+        "verify": "steps/02-alterar-proprietario-grupo/verify.sh",
+        "finish": "steps/02-alterar-proprietario-grupo/finish.md"
       },
       {
         "title": "SP 3 - Alterar proprietário",
         "text": "steps/03-alterar-proprietario/step.md",
-        "verify": "steps/03-alterar-proprietario/verify.sh"
+        "verify": "steps/03-alterar-proprietario/verify.sh",
+        "finish": "steps/03-alterar-proprietario/finish.md"
       },
       {
         "title": "SP 4 - Alteração recursiva",
         "text": "steps/04-alteracao-recursiva/step.md",
-        "verify": "steps/04-alteracao-recursiva/verify.sh"
+        "verify": "steps/04-alteracao-recursiva/verify.sh",
+        "finish": "steps/04-alteracao-recursiva/finish.md"
       },
       {
         "title": "SP 5 - Alteração somente dos modificados",
         "text": "steps/05-alteracao-somente-modificados/step.md",
-        "verify": "steps/05-alteracao-somente-modificados/verify.sh"
+        "verify": "steps/05-alteracao-somente-modificados/verify.sh",
+        "finish": "steps/05-alteracao-somente-modificados/finish.md"
       }
     ],
     "finish": {
