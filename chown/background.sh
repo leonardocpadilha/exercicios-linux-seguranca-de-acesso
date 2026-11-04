@@ -60,7 +60,7 @@ chmod +x /usr/local/bin/sudo
 mkdir -p /dados/suporte
 mkdir -p /dados/projetos/pesquisa_aplicada/docs
 mkdir -p /dados/projetos/tcc_submissoes
-mkdir -p /dados/academico
+mkdir -p /dados/academico/calendario
 mkdir -p /dados/laboratorio
 mkdir -p /dados/manutencao
 mkdir -p /dados/config
@@ -84,13 +84,22 @@ touch /dados/suporte/inventario.txt && chown root:root /dados/suporte/inventario
 touch /dados/projetos/pesquisa_aplicada/codigo_fonte.py
 touch /dados/projetos/pesquisa_aplicada/dados.csv
 touch /dados/projetos/pesquisa_aplicada/docs/relatorio.pdf
+touch /dados/projetos/pesquisa_aplicada/docs/metodologia_utilizada.pdf
+touch /dados/projetos/pesquisa_aplicada/docs/resultados_campo.txt
 chown -R root:professores /dados/projetos/pesquisa_aplicada
 chmod -R 755 /dados/projetos/pesquisa_aplicada
 
 # SP 5: pasta academico (donos variados do sistema)
 touch /dados/academico/relatorio_semestral.txt && chown carla:professores /dados/academico/relatorio_semestral.txt
-touch /dados/academico/ata_reuniao.txt && chown lucas:professores /dados/academico/ata_reuniao.txt
-touch /dados/academico/projeto_pedagogico.txt && chown root:professores /dados/academico/projeto_pedagogico.txt
+touch /dados/academico/calendario/ata_reuniao.txt && chown lucas:monitores /dados/academico/calendario/ata_reuniao.txt
+touch /dados/academico/projeto_pedagogico.txt && chown pedro:tecnicos /dados/academico/projeto_pedagogico.txt
+touch /dados/academico/notas_finais.txt && chown carla:alunos /dados/academico/notas_finais.txt
+touch /dados/academico/calendario/calendario_academico.txt && chown lucas:suporte /dados/academico/calendario/calendario_academico.txt
+touch /dados/academico/planejamento_anual.txt && chown pedro:laboratorio /dados/academico/planejamento_anual.txt
+touch /dados/academico/lista_docentes.txt && chown coordenacao:professores /dados/academico/lista_docentes.txt
+touch /dados/academico/cronograma_aulas.txt && chown coordenacao:professores /dados/academico/cronograma_aulas.txt
+touch /dados/academico/orcamento_curso.txt && chown pesquisador:tecnicos /dados/academico/orcamento_curso.txt
+touch /dados/academico/registro_atividades.txt && chown pedro:alunos /dados/academico/registro_atividades.txt
 
 # --- POVOAR ARQUIVOS DA SEÇÃO CHGRP ---
 # SP 6: roteiro_aula.txt (dono suporte para fazer SEM sudo)

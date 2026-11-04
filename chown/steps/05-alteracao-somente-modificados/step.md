@@ -10,7 +10,7 @@ Observe os parâmetros do comando que controlam a exibição de mensagens.
 
 ## Parte prática
 
-1. Inspecione o conteúdo da pasta `/dados/academico/` para observar que alguns arquivos pertencem a usuários e grupos diversos.
+1. Inspecione o conteúdo do diretório `/dados/academico/` para observar que alguns arquivos pertencem a usuários e grupos diversos.
 2. Dentre as opções do comando de alteração de propriedade, identifique a *flag* que reporta apenas modificações efetivas no terminal.
-3. Escreva e execute um único comando para definir o proprietário `coordenacao` e o grupo `professores` no diretório indicado, de modo que o terminal exiba mensagens apenas para os itens que foram de fato alterados.
+3. Escreva e execute um único comando para definir o proprietário `coordenacao` e o grupo `professores` em todos os arquivos e diretórios existentes dentro de `/dados/academico/`, de modo que o terminal exiba mensagens apenas para os itens que foram de fato alterados.
 4. Verfique a listagem do diretório e confirme que as alterações foram registradas.

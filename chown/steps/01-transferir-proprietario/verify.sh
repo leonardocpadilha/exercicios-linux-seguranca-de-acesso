@@ -1,9 +1,9 @@
 #!/bin/bash
-DONO=$(stat -c '%U' /dados/suporte/anotacoes.txt 2>/dev/null)
-if [ "$DONO" == "carla" ]; then
-    echo "done"
+
+if [ "$(stat -c '%U' /dados/suporte/anotacoes.txt)" = "carla" ]; then
+    echo "Parabéns! Você transferiu corretamente a propriedade do arquivo para Carla."
     exit 0
 else
-    echo "O arquivo anotacoes.txt ainda não pertence à usuária carla."
+    echo "Ainda não está correto. Verifique o proprietário do arquivo."
     exit 1
 fi
