@@ -136,5 +136,6 @@ chmod -R 777 /dados/projetos/tcc_submissoes
 # ==========================================
 # 5. CONFIGURAÇÃO FINAL DO TERMINAL DO ALUNO
 # ==========================================
-echo "su - suporte" >> /root/.bashrc
 touch /tmp/setup_done
+
+echo "su - suporte" >> /root/.bashrc
