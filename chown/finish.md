@@ -1,0 +1,14 @@
+# Parabéns! Você concluiu os exercícios do comando CHOWN!
+
+Você finalizou as cinco situações-problema relacionadas ao comando `chown`, colocando em prática diferentes formas de alterar o proprietário e o grupo de arquivos e diretórios no Linux.
+
+Durante os exercícios, você trabalhou com:
+
+- Transferência de propriedade de arquivos.
+- Alteração simultânea de proprietário e grupo.
+- Modificação de proprietário em diferentes situações.
+- Alterações recursivas em diretórios e seus conteúdos.
+- Alteração de propriedade somente quando necessário.
+
+Agora siga para os próximos exercícios de `chgrp` e `chmod`.
+
