@@ -6,9 +6,9 @@ A coordenação do curso transferiu a responsabilidade do Laboratório de Físic
 
 O coordenador determinou que a conta `pesquisador` passe a ser proprietária de todos os recursos pertencentes a esse diretório (incluindo subdiretórios e arquivos internos). Além disso, para fins de auditoria interna, ele pediu que você acompanhe no terminal a confirmação visual de cada item processado durante a execução da alteração.
 
-## Para você pensar
+*## Para você pensar*
 
-Se você executar uma alteração de propriedade apontando apenas para o caminho indicado sem utilizar opções adicionais, o que acontecerá com os arquivos e subdiretórios que estão guardados dentro dele?
+*Se você executar uma alteração de propriedade apontando apenas para o caminho indicado sem utilizar opções adicionais, o que acontecerá com os arquivos e subdiretórios que estão guardados dentro dele?*
 
 ## Parte prática
 

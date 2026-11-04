@@ -1,12 +1,23 @@
 #!/bin/bash
-DIR_DONO=$(stat -c '%U' /dados/projetos/pesquisa_aplicada 2>/dev/null)
-ARQ_DONO=$(stat -c '%U' /dados/projetos/pesquisa_aplicada/codigo_fonte.py 2>/dev/null)
-SUB_DONO=$(stat -c '%U' /dados/projetos/pesquisa_aplicada/docs/relatorio.pdf 2>/dev/null)
 
-if [ "$DIR_DONO" == "pesquisador" ] && [ "$ARQ_DONO" == "pesquisador" ] && [ "$SUB_DONO" == "pesquisador" ]; then
-    echo "done"
+DIRETORIO="/dados/projetos/pesquisa_aplicada"
+
+ERROS=0
+
+while IFS= read -r ITEM; do
+    PROPRIETARIO=$(stat -c '%U' "$ITEM")
+    GRUPO=$(stat -c '%G' "$ITEM")
+
+    if [ "$PROPRIETARIO" != "pesquisador" ] || [ "$GRUPO" != "professores" ]; then
+        echo "ERRO: $ITEM - Proprietário: $PROPRIETARIO | Grupo: $GRUPO"
+        ERROS=1
+    fi
+done < <(find "$DIRETORIO" -print)
+
+if [ "$ERROS" -eq 0 ]; then
+    echo "SUCESSO: Todos os arquivos e diretórios pertencem a pesquisador e mantêm o grupo professores."
     exit 0
 else
-    echo "Certifique-se de ter aplicado a mudança recursiva em toda a pasta para o usuário pesquisador."
+    echo "ERRO: Existem itens com propriedades incorretas."
     exit 1
 fi

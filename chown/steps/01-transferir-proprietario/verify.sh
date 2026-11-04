@@ -1,9 +1,14 @@
 #!/bin/bash
 
-if [ "$(stat -c '%U' /dados/suporte/anotacoes.txt)" = "carla" ]; then
-    echo "Parabéns! Você transferiu corretamente a propriedade do arquivo para Carla."
+ARQUIVO="/dados/suporte/anotacoes.txt"
+
+PROPRIETARIO=$(stat -c '%U' "$ARQUIVO")
+GRUPO=$(stat -c '%G' "$ARQUIVO")
+
+if [ "$PROPRIETARIO" = "carla" ] && [ "$GRUPO" = "root" ]; then
+    echo "SUCESSO: O arquivo pertence à usuária carla e mantém o grupo original."
     exit 0
 else
-    echo "Ainda não está correto. Verifique o proprietário do arquivo."
+    echo "ERRO: Verifique o proprietário e o grupo do arquivo."
     exit 1
 fi

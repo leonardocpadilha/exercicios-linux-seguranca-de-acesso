@@ -12,7 +12,10 @@
       {
         "text": "steps/01-transferir-proprietario/step.md",
         "verify": "steps/01-transferir-proprietario/verify.sh",
-        "finish": "steps/01-transferir-proprietario/finish.md"
+        "modal": {
+          "title": "Excelente!",
+          "text": "Você alterou a propriedade do arquivo para a usuária carla com sucesso utilizando privilégios de superusuário."
+        }
       },
       {
         "text": "steps/02-alterar-proprietario-grupo/step.md",

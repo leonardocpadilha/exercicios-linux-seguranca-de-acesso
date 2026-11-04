@@ -1,11 +1,14 @@
 #!/bin/bash
-DONO=$(stat -c '%U' /dados/suporte/testar_rede.sh 2>/dev/null)
-GRUPO=$(stat -c '%G' /dados/suporte/testar_rede.sh 2>/dev/null)
 
-if [ "$DONO" == "lucas" ] && [ "$GRUPO" == "tecnicos" ]; then
-    echo "done"
+ARQUIVO="/dados/suporte/testar_rede.sh"
+
+PROPRIETARIO=$(stat -c '%U' "$ARQUIVO")
+GRUPO=$(stat -c '%G' "$ARQUIVO")
+
+if [ "$PROPRIETARIO" = "lucas" ] && [ "$GRUPO" = "tecnicos" ]; then
+    echo "SUCESSO: O arquivo pertence ao usuário lucas e ao grupo tecnicos."
     exit 0
 else
-    echo "O proprietário deve ser lucas e o grupo deve ser tecnicos."
+    echo "ERRO: O proprietário ou o grupo do arquivo está incorreto."
     exit 1
 fi

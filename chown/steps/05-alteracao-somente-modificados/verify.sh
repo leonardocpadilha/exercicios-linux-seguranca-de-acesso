@@ -1,12 +1,23 @@
 #!/bin/bash
-DONO1=$(stat -c '%U' /dados/academico/relatorio_semestral.txt 2>/dev/null)
-GRUPO1=$(stat -c '%G' /dados/academico/relatorio_semestral.txt 2>/dev/null)
-DONO2=$(stat -c '%U' /dados/academico/ata_reuniao.txt 2>/dev/null)
 
-if [ "$DONO1" == "coordenacao" ] && [ "$GRUPO1" == "professores" ] && [ "$DONO2" == "coordenacao" ]; then
-    echo "done"
+DIRETORIO="/dados/academico"
+
+ERROS=0
+
+while IFS= read -r -d '' ITEM; do
+    PROPRIETARIO=$(stat -c '%U' "$ITEM")
+    GRUPO=$(stat -c '%G' "$ITEM")
+
+    if [ "$PROPRIETARIO" != "coordenacao" ] || [ "$GRUPO" != "professores" ]; then
+        echo "ERRO: $ITEM - Proprietário: $PROPRIETARIO | Grupo: $GRUPO"
+        ERROS=1
+    fi
+done < <(find "$DIRETORIO" -print0)
+
+if [ "$ERROS" -eq 0 ]; then
+    echo "SUCESSO: Todos os itens pertencem a coordenacao e ao grupo professores."
     exit 0
 else
-    echo "A propriedade e o grupo do diretório /dados/academico não foram atualizados corretamente."
+    echo "ERRO: Existem arquivos ou diretórios com propriedades incorretas."
     exit 1
 fi
