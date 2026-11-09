@@ -4,8 +4,7 @@ O servidor de arquivos passou por um processo de migração e o diretório `/dad
 
 Como a grande maioria dos arquivos já está configurada corretamente, o supervisor fez uma exigência específica: ele não quer uma poluição de mensagens no terminal. O comando deve informar apenas os arquivos em que o proprietário ou grupo realmente sofreram alteração, ignorando e ocultando as mensagens daqueles que já estavam no estado correto.
 
-*## Dica*
-
+*Dica:*
 *Observe os parâmetros do comando que controlam a exibição de mensagens.*
 
 ## Parte prática

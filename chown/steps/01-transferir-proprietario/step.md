@@ -4,8 +4,7 @@ A estagiária Carla tentou atualizar o arquivo de texto `anotacoes.txt` localiza
 
 Ao investigar, você notou que o arquivo foi criado acidentalmente com a conta `root` durante um procedimento de manutenção anterior. Como a Carla é a responsável por esse documento, você precisa transferir a propriedade do arquivo para ela.
 
-*## Para você pensar*
-
+*Para você pensar:*
 *Por que criar arquivos diretamente como superusuário (`root`) dentro das pastas dos usuários comuns pode causar problemas na rotina diária do sistema?*
 
 ## Parte teórica
