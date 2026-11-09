@@ -1,0 +1,48 @@
+{
+  "title": "Exercícios - CHGRP",
+  "description": "Pratique a alteração de grupos proprietários de arquivos e diretórios.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "text": "steps/06-alterar-grupo-arquivo/step.md",
+        "verify": "steps/06-alterar-grupo-arquivo/verify.sh",
+        "finish": "steps/06-alterar-grupo-arquivo/finish.md"
+      },
+      {
+        "text": "steps/07-alterar-grupo-diretorio/step.md",
+        "verify": "steps/07-alterar-grupo-diretorio/verify.sh",
+        "finish": "steps/07-alterar-grupo-diretorio/finish.md"
+      },
+      {
+        "text": "steps/08-alterar-grupo-configuracao/step.md",
+        "verify": "steps/08-alterar-grupo-configuracao/verify.sh",
+        "finish": "steps/08-alterar-grupo-configuracao/finish.md"
+      },
+      {
+        "text": "steps/09-alteracao-recursiva/step.md",
+        "verify": "steps/09-alteracao-recursiva/verify.sh",
+        "finish": "steps/09-alteracao-recursiva/finish.md"
+      },
+      {
+        "text": "steps/10-alteracao-silenciosa/step.md",
+        "verify": "steps/10-alteracao-silenciosa/verify.sh",
+        "finish": "steps/10-alteracao-silenciosa/finish.md"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "environment": {
+    "uilayout": "terminal-pass",
+    "showwait": true
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
+}
