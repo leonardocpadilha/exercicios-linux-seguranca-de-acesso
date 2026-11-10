@@ -248,7 +248,7 @@ touch /dados/laboratorio/roteiro_aula.txt && chown suporte:professores /dados/la
 # SP 7: diretório manutencao (dono suporte para fazer SEM sudo)
 chown suporte:manutencao /dados/manutencao && chmod 755 /dados/manutencao
 
-# SP 8: maquinas.cfg (dono root)
+# SP 8: maquinas.cfg (dono root -> precisa do SUDO)
 touch /dados/config/maquinas.cfg && chown root:alunos /dados/config/maquinas.cfg && chmod 644 /dados/config/maquinas.cfg
 
 # SP 9: práticas (dono suporte)

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-DIRETORIO="/dados/laboratorios/praticas"
+DIRETORIO="/dados/aulas/praticas"
 
 if [ ! -d "$DIRETORIO" ]; then
     echo "ERRO: O diretório $DIRETORIO não foi encontrado."

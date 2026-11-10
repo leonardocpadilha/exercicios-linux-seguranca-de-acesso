@@ -1,6 +1,6 @@
 # Situação-problema 7
 
-A equipe de manutenção dos laboratórios criou um diretório chamado `/dados/manutencao/` para centralizar as ordens de serviço. Por padrão, o diretório foi associado ao grupo pessoal do usuário que o criou. Para que todos os membros da equipe de TI possam acessar essa área, você precisa alterar o grupo dessa pasta para `suporte`.
+A equipe de manutenção dos laboratórios criou um diretório chamado `/dados/manutencao/` para centralizar as ordens de serviço. Por padrão, o diretório foi associado ao grupo pessoal do usuário que o criou. Para que todos os membros da equipe de TI possam acessar esse diretório, você precisa alterar o grupo para `suporte`.
 
 ## Parte Prática:
 
