@@ -12,16 +12,16 @@ ERROS=0
 while IFS= read -r -d '' ITEM; do
     GRUPO=$(stat -c '%G' "$ITEM") || exit 1
 
-    if [ "$GRUPO" != "monitores" ]; then
+    if [ "$GRUPO" != "tecnicos" ]; then
         echo "ERRO: $ITEM pertence ao grupo $GRUPO."
         ERROS=1
     fi
 done < <(find "$DIRETORIO" -print0)
 
 if [ "$ERROS" -eq 0 ]; then
-    echo "SUCESSO: Todos os arquivos e diretórios pertencem ao grupo monitores."
+    echo "SUCESSO: Todos os arquivos e diretórios pertencem ao grupo tecnicos."
     exit 0
 else
-    echo "ERRO: Existem itens que não pertencem ao grupo monitores."
+    echo "ERRO: Existem itens que não pertencem ao grupo tecnicos."
     exit 1
 fi

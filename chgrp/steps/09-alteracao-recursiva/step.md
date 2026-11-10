@@ -2,13 +2,13 @@ Em um ambiente universitário, muitos recursos são mantidos colaborativamente p
 
 # Situação-problema 9
 
-A equipe de manutenção criou uma nova estrutura de diretórios para as aulas práticas do semestre em `/dados/laboratorios/praticas`. Dentro desse diretório existem subdiretórios de disciplinas, cada uma com seus respectivos manuais e rotinas.
+A equipe de manutenção criou uma nova estrutura de diretórios para as aulas práticas do semestre em `/dados/aulas/praticas`. Dentro desse diretório existem subdiretórios de disciplinas, cada uma com seus respectivos manuais e rotinas.
 
 Atualmente, o grupo associado ao diretório principal foi alterado para `laboratorio`, mas os arquivos e subdiretórios internos ainda pertencem a grupos de semestres anteriores. O coordenador solicitou que você padronize o grupo de toda essa árvore de diretórios para `laboratorio` e acompanhe visualmente o processamento de cada item.
 
 ## Parte Prática:
 
-1. No terminal verifique o grupo atual dos arquivos contidos dentro das subpastas de `/dados/laboratorios/praticas`.
+1. No terminal verifique o grupo atual dos arquivos contidos dentro das subpastas de `/dados/aulas/praticas`.
 2. Identifique a opção *(flag)* responsável pela alteração recursiva em subdiretórios e a opção *(flag)* que exibe os detalhes de cada item modificado no terminal.
 3. Combine essas duas opções no comando de alteração de grupo e execute-o no diretório solicitado.
 4. Liste detalhadamente o conteúdo de uma das subpastas para confirmar se o novo grupo proprietário foi aplicado nos arquivos e subdiretórios internos.

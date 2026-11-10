@@ -255,12 +255,15 @@ touch /dados/config/maquinas.cfg && chown root:alunos /dados/config/maquinas.cfg
 touch /dados/aulas/praticas/lab01/manual_lab01.pdf
 touch /dados/aulas/praticas/lab02/manual_lab02.pdf
 chown -R suporte:professores /dados/aulas/praticas
-chgrp laboratorio /dados/laboratorios/praticas
+chgrp laboratorio /dados/aulas/praticas
 chmod -R 755 /dados/aulas/praticas
 
-# SP 10: monitores (dono suporte, mas mudará para grupo que não pertence -> exige sudo)
+# SP 10: monitores (dono suporte e mudará para grupo tecnicos que faz parte -> resolve SEM sudo)
 touch /dados/monitores/escala_outubro.txt
 touch /dados/monitores/plantao.txt
+touch /dados/monitores/disciplinas.txt
+touch /dados/monitores/atividades_semestre1.pdf
+touch /dados/monitores/atividades_semestre2.pdf
 chown -R suporte:professores /dados/monitores
 chmod -R 755 /dados/monitores
 
