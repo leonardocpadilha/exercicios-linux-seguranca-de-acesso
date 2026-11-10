@@ -9,6 +9,7 @@ groupadd tecnicos 2>/dev/null
 groupadd suporte 2>/dev/null
 groupadd laboratorio 2>/dev/null
 groupadd alunos 2>/dev/null
+groupadd manutencao 2>/dev/null
 
 # ==========================================
 # 2. CRIAR USUÁRIOS DO SISTEMA
@@ -16,43 +17,182 @@ groupadd alunos 2>/dev/null
 useradd -m -s /bin/bash carla 2>/dev/null
 useradd -m -s /bin/bash lucas 2>/dev/null
 useradd -m -s /bin/bash pedro 2>/dev/null
+useradd -m -s /bin/bash marcelo 2>/dev/null
 useradd -m -s /bin/bash pesquisador 2>/dev/null
 useradd -m -s /bin/bash coordenacao 2>/dev/null
 
 # Criar usuário do aluno ('suporte') com permissão de sudo
-useradd -m -s /bin/bash -g suporte -G tecnicos,sudo suporte 2>/dev/null
+useradd -m -s /bin/bash -g suporte -G tecnicos,laboratorio,sudo suporte 2>/dev/null
 echo "suporte:utfpr123" | chpasswd
 echo "suporte ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers.d/suporte
 
 # ==========================================
 # 3. INSTALAR WRAPPER PEDAGÓGICO DO SUDO
 # ==========================================
+
+# Cria um sudo personalizado para validação pedagógica
 cat << 'EOF' > /usr/local/bin/sudo
 #!/bin/bash
-if [[ "$1" == "chmod" || "$1" == "chgrp" ]]; then
-    eval ARQUIVO=\${$#}
-    if [ -e "$ARQUIVO" ]; then
-        DONO=$(stat -c '%U' "$ARQUIVO")
-        if [ "$DONO" == "$USER" ]; then
-            if [ "$1" == "chgrp" ]; then
-                NOVO_GRUPO="$2"
-                [[ "$NOVO_GRUPO" == -* ]] && NOVO_GRUPO="$3"
-                if ! id -nG "$USER" | grep -qw "$NOVO_GRUPO"; then
-                    /usr/bin/sudo "$@"
-                    exit $?
-                fi
+
+# Sem argumentos, encaminha diretamente para o sudo original.
+if [[ $# -eq 0 ]]; then
+    exec /usr/bin/sudo
+fi
+
+COMANDO="$1"
+shift
+
+# Guarda os argumentos originais para encaminhá-los sem alterações.
+ARGS_ORIGINAIS=("$@")
+
+# Identifica o usuário real que executou o comando.
+UID_ATUAL=$(id -ru)
+USUARIO_ATUAL=$(getent passwd "$UID_ATUAL" | cut -d: -f1)
+
+# Não interfere quando o próprio root executa o comando.
+if [[ "$UID_ATUAL" == "0" ]]; then
+    exec /usr/bin/sudo "$COMANDO" "${ARGS_ORIGINAIS[@]}"
+fi
+
+# Monitora somente chmod e chgrp.
+# Outros comandos, incluindo chown, seguem normalmente.
+if [[ "$COMANDO" != "chmod" && "$COMANDO" != "chgrp" ]]; then
+    exec /usr/bin/sudo "$COMANDO" "${ARGS_ORIGINAIS[@]}"
+fi
+
+# Analisa as opções do comando.
+RECURSIVO=0
+
+while (($#)); do
+    case "$1" in
+        --)
+            shift
+            break
+            ;;
+
+        -R|--recursive)
+            RECURSIVO=1
+            shift
+            ;;
+
+        -v|--verbose|-c|--changes|-f|--silent|--quiet|--preserve-root|--no-preserve-root)
+            shift
+            ;;
+
+        --reference|--reference=*|--from|--from=*)
+            # Sintaxes especiais: encaminha sem aplicar o bloqueio.
+            exec /usr/bin/sudo "$COMANDO" "${ARGS_ORIGINAIS[@]}"
+            ;;
+
+        -*)
+            # Reconhece combinações como -Rv, -Rc e -Rvc.
+            if [[ "$1" =~ ^-[Rvcf]+$ ]]; then
+                [[ "$1" == *R* ]] && RECURSIVO=1
+                shift
+            else
+                # Opção não reconhecida: não interfere na execução.
+                exec /usr/bin/sudo "$COMANDO" "${ARGS_ORIGINAIS[@]}"
             fi
-            echo -e "\n\033[1;31m[BLOQUEIO PEDAGÓGICO UTFPR]\033[0m"
-            echo -e "Você é o \033[1;32mPROPRIETÁRIO\033[0m do recurso '\033[36m$ARQUIVO\033[0m'."
-            echo -e "No Linux, o proprietário altera permissões/grupos do seu arquivo sem elevação de privilégios."
-            echo -e "\033[1;33mTente executar o mesmo comando SEM o 'sudo'.\033[0m\n"
-            exit 1
+            ;;
+
+        *)
+            break
+            ;;
+    esac
+done
+
+# Identifica o primeiro argumento posicional:
+# modo no chmod ou grupo no chgrp.
+if (($# < 2)); then
+    exec /usr/bin/sudo "$COMANDO" "${ARGS_ORIGINAIS[@]}"
+fi
+
+DESTINO="$1"
+shift
+
+# Os argumentos restantes são os arquivos ou diretórios.
+ARQUIVOS=("$@")
+
+# Verifica se TODOS os recursos pertencem ao usuário atual.
+todos_sao_proprietarios() {
+    local arquivo
+    local dono
+    local resultado
+
+    for arquivo in "${ARQUIVOS[@]}"; do
+
+        if [[ ! -e "$arquivo" && ! -L "$arquivo" ]]; then
+            return 1
         fi
+
+        if [[ "$RECURSIVO" -eq 1 ]]; then
+            # Examina o diretório e todo o seu conteúdo.
+            resultado=$(find -- "$arquivo" -printf '%U\n' 2>/dev/null) || return 1
+
+            if [[ -z "$resultado" ]]; then
+                return 1
+            fi
+
+            while IFS= read -r dono; do
+                if [[ "$dono" != "$UID_ATUAL" ]]; then
+                    return 1
+                fi
+            done <<< "$resultado"
+
+        else
+            # Examina somente o arquivo ou diretório informado.
+            dono=$(stat -c '%u' -- "$arquivo" 2>/dev/null) || return 1
+
+            if [[ "$dono" != "$UID_ATUAL" ]]; then
+                return 1
+            fi
+        fi
+    done
+
+    return 0
+}
+
+# No chgrp, verifica se o usuário pertence ao grupo solicitado.
+if [[ "$COMANDO" == "chgrp" ]]; then
+
+    # Resolve o nome ou GID do grupo.
+    GRUPO=$(getent group "$DESTINO")
+
+    if [[ -z "$GRUPO" ]]; then
+        exec /usr/bin/sudo "$COMANDO" "${ARGS_ORIGINAIS[@]}"
+    fi
+
+    GID_DESTINO=$(cut -d: -f3 <<< "$GRUPO")
+    GRUPOS_USUARIO=$(id -G "$UID_ATUAL")
+
+    # Se não pertence ao grupo, o sudo pode ser necessário.
+    if ! [[ " $GRUPOS_USUARIO " =~ " $GID_DESTINO " ]]; then
+        exec /usr/bin/sudo "$COMANDO" "${ARGS_ORIGINAIS[@]}"
     fi
 fi
-exec /usr/bin/sudo "$@"
+
+# Se todos os recursos pertencem ao aluno,
+# a operação pode ser realizada sem sudo.
+if todos_sao_proprietarios; then
+
+    echo
+    echo -e "\033[1;33m[AVISO]\033[0m"
+    echo "A operação solicitada não foi executada."
+    echo "Revise o comando utilizado e verifique se você realmente precisa de privilégios administrativos para realizar essa operação."
+    echo
+
+    exit 1
+fi
+
+# Se nenhuma condição de bloqueio foi encontrada,
+# executa o sudo original.
+exec /usr/bin/sudo "$COMANDO" "${ARGS_ORIGINAIS[@]}"
+
 EOF
+
+# Concede permissão de execução ao script.
 chmod +x /usr/local/bin/sudo
+
 
 # ==========================================
 # 4. CRIAR ÁRVORE DE DIRETÓRIOS E ARQUIVOS (/dados)
@@ -64,8 +204,8 @@ mkdir -p /dados/academico/calendario
 mkdir -p /dados/laboratorio
 mkdir -p /dados/manutencao
 mkdir -p /dados/config
-mkdir -p /dados/laboratorios/praticas/lab01
-mkdir -p /dados/laboratorios/praticas/lab02
+mkdir -p /dados/aulas/praticas/lab01
+mkdir -p /dados/aulas/praticas/lab02
 mkdir -p /dados/monitores
 mkdir -p /dados/provas
 mkdir -p /dados/scripts
@@ -106,16 +246,17 @@ touch /dados/academico/registro_atividades.txt && chown pedro:alunos /dados/acad
 touch /dados/laboratorio/roteiro_aula.txt && chown suporte:professores /dados/laboratorio/roteiro_aula.txt && chmod 664 /dados/laboratorio/roteiro_aula.txt
 
 # SP 7: diretório manutencao (dono suporte para fazer SEM sudo)
-chown suporte:suporte /dados/manutencao && chmod 755 /dados/manutencao
+chown suporte:manutencao /dados/manutencao && chmod 755 /dados/manutencao
 
 # SP 8: maquinas.cfg (dono root)
 touch /dados/config/maquinas.cfg && chown root:alunos /dados/config/maquinas.cfg && chmod 644 /dados/config/maquinas.cfg
 
 # SP 9: práticas (dono suporte)
-touch /dados/laboratorios/praticas/lab01/manual_lab01.pdf
-touch /dados/laboratorios/praticas/lab02/manual_lab02.pdf
-chown -R suporte:professores /dados/laboratorios/praticas
-chmod -R 755 /dados/laboratorios/praticas
+touch /dados/aulas/praticas/lab01/manual_lab01.pdf
+touch /dados/aulas/praticas/lab02/manual_lab02.pdf
+chown -R suporte:professores /dados/aulas/praticas
+chgrp laboratorio /dados/laboratorios/praticas
+chmod -R 755 /dados/aulas/praticas
 
 # SP 10: monitores (dono suporte, mas mudará para grupo que não pertence -> exige sudo)
 touch /dados/monitores/escala_outubro.txt
