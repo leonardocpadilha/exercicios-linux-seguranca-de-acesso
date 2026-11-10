@@ -1,0 +1,48 @@
+{
+  "title": "Exercícios - CHMOD",
+  "description": "Pratique a alteração de permissões de acesso em arquivos e diretórios.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "text": "steps/11-permissao-execucao/step.md",
+        "verify": "steps/11-permissao-execucao/verify.sh",
+        "finish": "steps/11-permissao-execucao/finish.md"
+      },
+      {
+        "text": "steps/12-permissao-octal/step.md",
+        "verify": "steps/12-permissao-octal/verify.sh",
+        "finish": "steps/12-permissao-octal/finish.md"
+      },
+      {
+        "text": "steps/13-permissoes-simbolicas/step.md",
+        "verify": "steps/13-permissoes-simbolicas/verify.sh",
+        "finish": "steps/13-permissoes-simbolicas/finish.md"
+      },
+      {
+        "text": "steps/14-multiplas-permissoes/step.md",
+        "verify": "steps/14-multiplas-permissoes/verify.sh",
+        "finish": "steps/14-multiplas-permissoes/finish.md"
+      },
+      {
+        "text": "steps/15-alteracao-recursiva/step.md",
+        "verify": "steps/15-alteracao-recursiva/verify.sh",
+        "finish": "steps/15-alteracao-recursiva/finish.md"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "environment": {
+    "uilayout": "terminal-pass",
+    "showwait": true
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
+}
