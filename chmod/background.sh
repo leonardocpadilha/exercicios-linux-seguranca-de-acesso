@@ -199,7 +199,8 @@ chmod +x /usr/local/bin/sudo
 # ==========================================
 mkdir -p /dados/suporte
 mkdir -p /dados/projetos/pesquisa_aplicada/docs
-mkdir -p /dados/projetos/tcc_submissoes
+mkdir -p /dados/projetos/tcc_submissoes/tcc_1
+mkdir -p /dados/projetos/tcc_submissoes/tcc_2
 mkdir -p /dados/academico/calendario
 mkdir -p /dados/laboratorio
 mkdir -p /dados/manutencao
@@ -281,8 +282,11 @@ touch /dados/suporte/atendimentos.txt && chown suporte:tecnicos /dados/suporte/a
 touch /dados/scripts/publicar_notas.sh && chown suporte:tecnicos /dados/scripts/publicar_notas.sh && chmod 644 /dados/scripts/publicar_notas.sh
 
 # SP 15: tcc_submissoes (dono root -> exige sudo)
-touch /dados/projetos/tcc_submissoes/tcc_aluno1.pdf
-touch /dados/projetos/tcc_submissoes/tcc_aluno2.pdf
+touch /dados/projetos/tcc_submissoes/tcc_1/tcc_aluno1.pdf
+touch /dados/projetos/tcc_submissoes/tcc_1/tcc_aluno2.pdf
+touch /dados/projetos/tcc_submissoes/tcc_1/tcc_aluno3.pdf
+touch /dados/projetos/tcc_submissoes/tcc_2/tcc_aluno4.pdf
+touch /dados/projetos/tcc_submissoes/tcc_2/tcc_aluno5.pdf
 chown -R root:professores /dados/projetos/tcc_submissoes
 chmod -R 777 /dados/projetos/tcc_submissoes
 
