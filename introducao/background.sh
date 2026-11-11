@@ -357,7 +357,6 @@ EOF
 
 chmod +x /usr/local/bin/id
 
-
 # ==========================================
 # 5. CONFIGURAÇÃO FINAL DO TERMINAL DO ALUNO
 # ==========================================
