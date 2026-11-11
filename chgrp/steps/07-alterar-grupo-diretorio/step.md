@@ -1,8 +1,8 @@
-# Situação-problema 7
+# SITUAÇÃO-PROBLEMA 07
 
 A equipe de manutenção dos laboratórios criou um diretório chamado `/dados/manutencao/` para centralizar as ordens de serviço. Por padrão, o diretório foi associado ao grupo pessoal do usuário que o criou. Para que todos os membros da equipe de TI possam acessar esse diretório, você precisa alterar o grupo para `suporte`.
 
-## Parte Prática:
+## Mão na Massa:
 
 1. Inspecione o diretório `/dados/manutencao/` para identificar o grupo proprietário atual.
 2. Execute o comando `chgrp` para associar o diretório ao grupo correto.
