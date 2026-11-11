@@ -1,8 +1,8 @@
-# Situação-problema 3
+# SITUAÇÃO-PROBLEMA 03
 
 O arquivo `inventario.txt`, localizado no diretório `/dados/suporte/`, por um usuário desconhecido. Entretanto, o funcionário Pedro ficou responsável por atualizar as informações desse inventário e agora precisa ser o proprietário do arquivo.
 
-## Parte prática
+## Mão na Massa:
 
 1. Consulte as informações do arquivo `inventário.txt`para identificar o proprietário atual do arquivo.
 2. Utilize o comando chown para alterar o proprietário do arquivo para `pedro`.
