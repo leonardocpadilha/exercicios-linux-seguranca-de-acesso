@@ -446,24 +446,25 @@ EOF
 
 chmod +x /usr/local/bin/ls
 
-
 # --------------------------------------------------
 # WRAPPER DIDÁTICO: sudo
 # --------------------------------------------------
-
-rm -f /tmp/sudo_executado
-
 cat << 'EOF' > /usr/local/bin/sudo
 #!/bin/bash
 
 # Executa o sudo original do Linux.
-RESULTADO=$(/usr/bin/sudo "$@") || exit $?
+# A saída do comando é preservada diretamente.
+ /usr/bin/sudo "$@"
+
+STATUS=$?
+
+# Interrompe se o comando apresentar erro.
+if [ "$STATUS" -ne 0 ]; then
+    exit "$STATUS"
+fi
 
 # Registra a execução para a validação.
 touch /tmp/sudo_executado
-
-# Apresenta a saída original.
-echo "$RESULTADO"
 
 # Acrescenta a explicação didática.
 echo
@@ -482,7 +483,6 @@ echo
 EOF
 
 chmod +x /usr/local/bin/sudo
-
 
 # ==========================================
 # 5. CONFIGURAÇÃO FINAL DO TERMINAL DO ALUNO
