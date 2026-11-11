@@ -8,11 +8,13 @@
       "background": "background.sh",
       "foreground": "foreground.sh"
     },
-    "steps": {
-      "text": "steps/step.md",
-      "verify": "steps/verify.sh",
-      "finish": "steps/finish.md"
-    },
+    "steps": [
+      {
+        "text": "steps/step.md",
+        "verify": "steps/verify.sh",
+        "finish": "steps/finish.md"
+      }
+    ],
     "finish": {
       "text": "finish.md"
     }
