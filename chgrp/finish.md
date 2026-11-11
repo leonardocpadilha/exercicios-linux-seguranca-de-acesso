@@ -1,13 +1,13 @@
-# Excelente! Você concluiu os exercícios do comando CHGRP!
+# Incrível! Você concluiu os exercícios do comando CHGRP!
 
-Você finalizou todas as situações-problema relacionadas ao comando `chown`, colocando em prática diferentes formas de alterar o proprietário e o grupo de arquivos e diretórios no Linux.
+Você finalizou todas as situações-problema relacionadas ao comando `chgrp`, colocando em prática diferentes formas de alterar o grupo proprietário de arquivos e diretórios no Linux.
 
 Durante os exercícios, você trabalhou com:
 
-- Transferência de propriedade de arquivos.
-- Alteração simultânea de proprietário e grupo.
-- Modificação de proprietário em diferentes situações.
-- Alterações recursivas em diretórios e seus conteúdos.
-- Alteração de propriedade somente quando necessário.
+- Alteração do grupo de um arquivo sem modificar seu proprietário.
+- Alteração do grupo proprietário de um diretório.
+- Correção do grupo associado a um arquivo de configuração.
+- Aplicação recursiva da mudança de grupo em uma árvore de diretórios, acompanhando os itens processados.
+- Alteração silenciosa do grupo de arquivos em uma rotina de manutenção.
 
-Agora avance para a última etapa com os exercícios de `chmod`.
+Agora siga para os exercícios de `chmod` e pratique o controle das permissões de acesso.

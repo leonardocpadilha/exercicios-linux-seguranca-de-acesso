@@ -1,6 +1,6 @@
 # Parabéns! Você concluiu os exercícios do comando CHOWN!
 
-Você finalizou as cinco situações-problema relacionadas ao comando `chown`, colocando em prática diferentes formas de alterar o proprietário e o grupo de arquivos e diretórios no Linux.
+Você finalizou todas as situações-problema relacionadas ao comando `chown`, colocando em prática diferentes formas de alterar o proprietário e o grupo de arquivos e diretórios no Linux.
 
 Durante os exercícios, você trabalhou com:
 
