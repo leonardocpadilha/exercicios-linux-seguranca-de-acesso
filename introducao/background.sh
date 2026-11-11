@@ -454,7 +454,7 @@ cat << 'EOF' > /usr/local/bin/sudo
 
 # Executa o sudo original do Linux.
 # A saída do comando é preservada diretamente.
- /usr/bin/sudo "$@"
+/usr/bin/sudo "$@"
 
 STATUS=$?
 
