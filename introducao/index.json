@@ -17,6 +17,21 @@
         "text": "steps/02-id/step.md",
         "verify": "steps/02-id/verify.sh",
         "finish": "steps/02-id/finish.md"
+      },
+      {
+        "text": "steps/03-groups/step.md",
+        "verify": "steps/03-groups/verify.sh",
+        "finish": "steps/03-groups/finish.md"
+      },
+      {
+        "text": "steps/04-long-listing/step.md",
+        "verify": "steps/04-long-listing/verify.sh",
+        "finish": "steps/04-long-listing/finish.md"
+      },
+      {
+        "text": "steps/05-sudo/step.md",
+        "verify": "steps/05-sudo/verify.sh",
+        "finish": "steps/05-sudo/finish.md"
       }
     ],
     "finish": {

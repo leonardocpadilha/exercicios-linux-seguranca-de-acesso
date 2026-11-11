@@ -357,6 +357,133 @@ EOF
 
 chmod +x /usr/local/bin/id
 
+
+# --------------------------------------------------
+# WRAPPER DIDÁTICO: groups
+# --------------------------------------------------
+
+rm -f /tmp/groups_executado
+
+cat << 'EOF' > /usr/local/bin/groups
+#!/bin/bash
+
+# Executa o comando original do Linux.
+RESULTADO=$(/usr/bin/groups) || exit 1
+
+# Registra a execução para a validação.
+touch /tmp/groups_executado
+
+# Apresenta a saída original.
+echo "$RESULTADO"
+
+# Acrescenta a explicação didática.
+echo
+echo -e "\033[1;34m[PARA ENTENDER]\033[0m"
+echo "O resultado apresenta os grupos aos quais o usuário"
+echo "atualmente conectado pertence."
+echo
+echo "Os grupos permitem reunir usuários que precisam"
+echo "compartilhar permissões de acesso a determinados"
+echo "arquivos e diretórios."
+echo
+echo "Pertencer a um grupo pode permitir que um usuário"
+echo "realize operações que outros usuários não conseguem."
+echo
+EOF
+
+chmod +x /usr/local/bin/groups
+
+# --------------------------------------------------
+# WRAPPER DIDÁTICO: ls
+# --------------------------------------------------
+
+rm -f /tmp/ls_executado
+
+cat << 'EOF' > /usr/local/bin/ls
+#!/bin/bash
+
+# Executa o comando original do Linux.
+RESULTADO=$(/usr/bin/ls "$@") || exit $?
+
+# Verifica se foi solicitada a listagem detalhada.
+DETALHADO=0
+
+for ARGUMENTO in "$@"; do
+    if [[ "$ARGUMENTO" == *l* && "$ARGUMENTO" == -* ]]; then
+        DETALHADO=1
+    fi
+done
+
+# Apresenta a saída original.
+echo "$RESULTADO"
+
+# Registra a execução de ls -l.
+if [ "$DETALHADO" -eq 1 ]; then
+    touch /tmp/ls_executado
+
+    echo
+    echo -e "\033[1;34m[PARA ENTENDER]\033[0m"
+    echo "A listagem detalhada apresenta informações sobre"
+    echo "os arquivos e diretórios, incluindo:"
+    echo
+    echo "- Permissões: indicam o que pode ser feito com o item."
+    echo "- Proprietário: usuário responsável pelo arquivo."
+    echo "- Grupo: grupo associado ao arquivo."
+    echo
+    echo "As permissões são divididas em três categorias:"
+    echo
+    echo "- Proprietário: permissões do dono do arquivo."
+    echo "- Grupo: permissões dos membros do grupo associado."
+    echo "- Outros: permissões dos demais usuários."
+    echo
+    echo "As letras representam:"
+    echo "- r (read): leitura."
+    echo "- w (write): escrita."
+    echo "- x (execute): execução."
+    echo
+fi
+EOF
+
+chmod +x /usr/local/bin/ls
+
+
+# --------------------------------------------------
+# WRAPPER DIDÁTICO: sudo
+# --------------------------------------------------
+
+rm -f /tmp/sudo_executado
+
+cat << 'EOF' > /usr/local/bin/sudo
+#!/bin/bash
+
+# Executa o sudo original do Linux.
+RESULTADO=$(/usr/bin/sudo "$@") || exit $?
+
+# Registra a execução para a validação.
+touch /tmp/sudo_executado
+
+# Apresenta a saída original.
+echo "$RESULTADO"
+
+# Acrescenta a explicação didática.
+echo
+echo -e "\033[1;34m[PARA ENTENDER]\033[0m"
+echo "O comando sudo permite executar outros comandos"
+echo "com privilégios administrativos, desde que o usuário"
+echo "tenha autorização para isso."
+echo
+echo "Observe que, ao executar sudo whoami, o resultado"
+echo "é root, indicando que o comando foi executado com"
+echo "privilégios administrativos."
+echo
+echo "Lembre-se: o sudo deve ser utilizado somente quando"
+echo "a operação realmente exigir privilégios especiais."
+echo
+EOF
+
+chmod +x /usr/local/bin/sudo
+
+
 # ==========================================
 # 5. CONFIGURAÇÃO FINAL DO TERMINAL DO ALUNO
 # ==========================================
