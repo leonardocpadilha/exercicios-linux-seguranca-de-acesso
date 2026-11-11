@@ -1,0 +1,33 @@
+{
+  "title": "Introdução - Usuários, grupos e permissões",
+  "description": "Aprenda a identificar o usuário conectado, consultar seus grupos, analisar permissões de arquivos e compreender quando o uso de sudo é necessário.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "text": "steps/01-whoami/step.md",
+        "verify": "steps/01-whoami/verify.sh",
+        "finish": "steps/01-whoami/finish.md"
+      },
+      {
+        "text": "steps/02-id/step.md",
+        "verify": "steps/02-id/verify.sh",
+        "finish": "steps/02-id/finish.md"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "environment": {
+    "uilayout": "terminal-pass",
+    "showwait": true
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
+}
