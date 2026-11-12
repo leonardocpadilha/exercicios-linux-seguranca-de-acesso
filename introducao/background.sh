@@ -304,7 +304,7 @@ cat << 'EOF' > /usr/local/bin/whoami
 USUARIO=$(/usr/bin/whoami) || exit 1
 
 # Registra a execução para a validação do Killercoda.
-touch /tmp/whoami_executado
+echo "$USUARIO" > /tmp/whoami_executado
 
 # Apresenta a saída original.
 echo "$USUARIO"
