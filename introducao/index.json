@@ -1,5 +1,5 @@
 {
-  "title": "Introdução - Usuários, grupos e permissões",
+  "title": "1. Introdução - Usuários, grupos e permissões",
   "description": "Aprenda a identificar o usuário conectado, consultar seus grupos, analisar permissões de arquivos e compreender quando o uso de sudo é necessário.",
   "details": {
     "intro": {
