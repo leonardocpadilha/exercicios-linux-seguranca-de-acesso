@@ -293,6 +293,8 @@ chmod -R 777 /dados/projetos/tcc_submissoes
 # Garante que a execução anterior não seja considerada
 # na validação desta etapa.
 rm -f /tmp/whoami_executado
+touch /tmp/whoami_executado
+chown suporte:suporte /tmp/whoami_executado
 
 # Cria um wrapper para o comando whoami.
 cat << 'EOF' > /usr/local/bin/whoami
@@ -346,8 +348,8 @@ echo -e "\033[1;34m[PARA ENTENDER]\033[0m"
 echo "O comando id apresenta informações sobre a identidade"
 echo "do usuário, incluindo:"
 echo
-echo "- UID: identificador exclusivo do usuário."
-echo "- GID: identificador do grupo principal."
+echo "- UID(User IDentifier): identificador exclusivo do usuário."
+echo "- GID(Group IDentifier): identificador do grupo principal."
 echo "- groups: grupos aos quais o usuário pertence."
 echo
 echo "Os grupos permitem organizar usuários e compartilhar"
@@ -363,6 +365,8 @@ chmod +x /usr/local/bin/id
 # --------------------------------------------------
 
 rm -f /tmp/groups_executado
+touch /tmp/groups_executado
+chown suporte:suporte /tmp/groups_executado
 
 cat << 'EOF' > /usr/local/bin/groups
 #!/bin/bash
@@ -398,6 +402,8 @@ chmod +x /usr/local/bin/groups
 # --------------------------------------------------
 
 rm -f /tmp/ls_executado
+touch /tmp/ls_executado
+chown suporte:suporte /tmp/ls_executado
 
 cat << 'EOF' > /usr/local/bin/ls
 #!/bin/bash
@@ -473,9 +479,17 @@ echo "O comando sudo permite executar outros comandos"
 echo "com privilégios administrativos, desde que o usuário"
 echo "tenha autorização para isso."
 echo
-echo "Observe que, ao executar sudo whoami, o resultado"
-echo "é root, indicando que o comando foi executado com"
-echo "privilégios administrativos."
+echo "Observe a diferença: anteriormente, ao executar"
+echo "whoami, o resultado foi suporte, identificando"
+echo "o usuário atualmente conectado ao sistema."
+echo
+echo "Agora, ao executar sudo whoami, o resultado é root."
+echo "Isso acontece porque o sudo permite executar esse"
+echo "comando com os privilégios do administrador."
+echo
+echo "O usuário conectado continua sendo suporte."
+echo "Apenas o comando executado com sudo assume os"
+echo "privilégios de root."
 echo
 echo "Lembre-se: o sudo deve ser utilizado somente quando"
 echo "a operação realmente exigir privilégios especiais."
