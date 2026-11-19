@@ -2,6 +2,8 @@
 
 Em um ambiente universitário, muitos recursos são mantidos colaborativamente por setores inteiros. Você avançou nas suas tarefas mas ainda precisa garantir que os arquivos e diretórios pertençam aos grupos corretos, ajustando as permissões de equipe de forma pontual ou em lote.
 
+---
+
 # SITUAÇÃO-PROBLEMA 09
 
 A equipe de manutenção criou uma nova estrutura de diretórios para as aulas práticas do semestre em `/dados/aulas/praticas`. Dentro desse diretório existem subdiretórios referentes aos laboratórios das disciplinas, cada um com seus respectivos manuais e rotinas.
