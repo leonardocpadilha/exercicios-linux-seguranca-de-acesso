@@ -24,7 +24,8 @@ useradd -m -s /bin/bash coordenacao 2>/dev/null
 # Criar usuário do aluno ('suporte') com permissão de sudo
 useradd -m -s /bin/bash -g suporte -G tecnicos,laboratorio,sudo suporte 2>/dev/null
 echo "suporte:utfpr123" | chpasswd
-echo "suporte ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers.d/suporte
+echo "suporte ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/suporte
+chmod 440 /etc/sudoers.d/suporte
 
 # ==========================================
 # 3. INSTALAR WRAPPER PEDAGÓGICO DO SUDO
@@ -299,11 +300,15 @@ chmod -R 777 /dados/projetos/tcc_submissoes
 # anteriormente e contém outros materiais que serão mantidos
 # para dar realismo ao ambiente.
 
-# Garantir que os diretórios existentes possam ser percorridos
-# pelo usuário suporte.
+# Garantir que os diretórios do caminho possam ser percorridos.
 chmod 755 /dados
 chmod 755 /dados/projetos
-chmod 755 /dados/projetos/pesquisa_aplicada
+
+# O usuário suporte pertence ao grupo tecnicos.
+# Assim, poderá criar diretórios e arquivos dentro do projeto
+# sem sudo, sem conceder escrita aos demais usuários.
+chgrp tecnicos /dados/projetos/pesquisa_aplicada
+chmod 775 /dados/projetos/pesquisa_aplicada
 
 # Criar o relatório técnico com conteúdo para a atividade do cat.
 cat << 'EOF' > /dados/projetos/pesquisa_aplicada/relatorio_tecnico.txt

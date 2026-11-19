@@ -6,13 +6,13 @@
 
 A equipe de TI da UTFPR recebeu uma solicitação para organizar os arquivos de um projeto de pesquisa chamado **Pesquisa Aplicada**.
 
-O projeto envolve professores, pesquisadores e técnicos, que precisam compartilhar documentos e materiais. Entretanto, cada participante deve ter acesso apenas ao que é necessário para desempenhar suas atividades.
+O projeto conta com a participação de professores, pesquisadores e técnicos, que precisam compartilhar documentos e materiais. Entretanto, cada participante deve ter acesso apenas aos recursos necessários para realizar suas atividades.
 
-Durante uma verificação inicial, foram identificados problemas na organização dos arquivos: existem documentos com proprietários ou grupos inadequados, permissões que não correspondem à finalidade dos materiais e diretórios que ainda precisam ser criados.
+Durante uma verificação inicial, foram identificados problemas na organização dos arquivos: alguns documentos possuem proprietários ou grupos inadequados, determinadas permissões não correspondem à finalidade dos materiais e ainda existem diretórios e arquivos que precisam ser criados.
 
 Você é o técnico de TI responsável por realizar essa organização.
 
-Seu objetivo é corrigir os problemas existentes, criar os elementos que estão faltando e garantir que os arquivos e diretórios tenham proprietários, grupos e permissões adequados às necessidades da equipe.
+Sua tarefa é atender às solicitações da equipe, corrigindo as configurações existentes e criando os recursos necessários. Ao final, todos os arquivos e diretórios deverão apresentar os proprietários, grupos e permissões correspondentes às necessidades descritas.
 
 ---
 
@@ -20,30 +20,28 @@ Seu objetivo é corrigir os problemas existentes, criar os elementos que estão 
 
 #### 1. Organização dos materiais do projeto
 
-A equipe precisa de um diretório chamado `documentacao`, dentro de:
+A equipe precisa de um diretório chamado `documentacao`, localizado em:
 
 `/dados/projetos/pesquisa_aplicada`
 
-Esse diretório será destinado ao armazenamento dos documentos gerais do projeto.
-
-Dentro dele, deverá existir um arquivo chamado `orientacoes.txt`, contendo as seguintes informações:
+Esse diretório será utilizado para armazenar os documentos gerais do projeto. Dentro dele, deverá ser criado o arquivo `orientacoes.txt`, com o seguinte conteúdo:
 
 - Projeto: Pesquisa Aplicada.
 - Instituição: UTFPR.
 - Responsável: Pesquisador.
 - Finalidade: Armazenamento das orientações gerais do projeto.
 
-O diretório e o arquivo deverão pertencer ao usuário `pesquisador` e ao grupo `professores`.
+Tanto o diretório quanto o arquivo deverão ter como proprietário o usuário `pesquisador` e estar associados ao grupo `professores`.
 
 #### 2. Compartilhamento dos documentos
 
-Os professores precisam consultar os documentos gerais do projeto, mas somente o pesquisador responsável poderá modificá-los.
+Os professores precisam consultar os documentos armazenados em `documentacao`, mas somente o pesquisador responsável poderá modificá-los.
 
-Configure os acessos de modo que:
+Configure as permissões do diretório e do arquivo para atender às seguintes condições:
 
-- O pesquisador possa acessar e modificar o diretório e seu conteúdo.
-- Os integrantes do grupo `professores` possam acessar o diretório e consultar os documentos, sem modificá-los.
-- Os demais usuários não tenham acesso ao diretório nem aos documentos.
+- O usuário `pesquisador` deverá conseguir acessar o diretório, consultar os documentos e modificá-los.
+- Os usuários pertencentes ao grupo `professores` deverão conseguir acessar o diretório e consultar os documentos, mas não poderão modificá-los.
+- Os demais usuários não deverão ter nenhum acesso ao diretório ou aos documentos.
 
 #### 3. Acesso ao relatório técnico
 
@@ -51,21 +49,30 @@ A equipe de suporte precisa consultar o conteúdo do arquivo `relatorio_tecnico.
 
 `/dados/projetos/pesquisa_aplicada`
 
-Visualize o conteúdo do arquivo. Caso não seja possível devido a restrições de permissão, realize então as alterações para garantir que você consiga consultá-lo.
+Primeiro, tente visualizar o conteúdo desse arquivo. Caso não consiga realizar a consulta, faça as alterações necessárias para que o acesso corresponda às condições solicitadas pela equipe.
 
-**Atenção:** a consulta deverá ser realizada sem utilizar `sudo` para executar o comando `cat`.
+O arquivo deverá ter como proprietário o usuário `suporte` e estar associado ao grupo `tecnicos`.
 
-O arquivo deverá pertencer ao usuário `suporte` e ao grupo `tecnicos`. O usuário responsável pelo atendimento técnico deverá conseguir ler e modificar o documento, enquanto os integrantes do grupo `tecnicos` poderão apenas consultá-lo. Os demais usuários não deverão ter acesso.
+As permissões deverão garantir que:
+
+- O usuário `suporte` consiga ler e modificar o arquivo.
+- Os integrantes do grupo `tecnicos` consigam apenas ler o arquivo.
+- Os demais usuários não tenham acesso ao arquivo.
+
+**Atenção:** a consulta ao conteúdo deverá ser realizada sem utilizar `sudo` para executar o comando `cat`.
 
 #### 4. Materiais de uso dos técnicos
 
 A equipe de suporte precisa de um espaço próprio para armazenar materiais de manutenção do projeto.
 
-Crie, dentro de `/dados/projetos/pesquisa_aplicada`, um diretório chamado `suporte` e, dentro dele, um arquivo `procedimentos.txt`.
+Dentro de `/dados/projetos/pesquisa_aplicada`, crie um diretório chamado `suporte`. Dentro dele, crie o arquivo `procedimentos.txt`.
 
-O diretório e o arquivo deverão pertencer ao usuário `suporte` e ao grupo `tecnicos`.
+Tanto o diretório quanto o arquivo deverão ter como proprietário o usuário `suporte` e estar associados ao grupo `tecnicos`.
 
-Configure os acessos de modo que o usuário `suporte` e os integrantes do grupo `tecnicos` consigam consultar e modificar os materiais. Os demais usuários não deverão ter acesso.
+Configure as permissões para que:
+
+- O usuário `suporte` e os integrantes do grupo `tecnicos` consigam acessar o diretório, consultar os materiais e modificá-los.
+- Os demais usuários não tenham acesso ao diretório ou ao arquivo.
 
 #### 5. Proteção dos documentos administrativos
 
@@ -73,9 +80,13 @@ A coordenação do projeto possui um documento chamado `orcamento.txt`, localiza
 
 `/dados/projetos/pesquisa_aplicada`
 
-Esse documento contém informações administrativas que não devem ser compartilhadas com os demais participantes.
+Esse arquivo contém informações administrativas que devem permanecer acessíveis exclusivamente ao responsável pela coordenação.
 
-O arquivo deverá pertencer ao usuário `coordenacao`. Somente esse usuário poderá ler e modificar seu conteúdo. O grupo e os demais usuários não deverão possuir permissões sobre o arquivo.
+Faça com que o usuário `coordenacao` seja o proprietário do arquivo e configure as permissões para que:
+
+- O usuário `coordenacao` possa ler e modificar o conteúdo.
+- O grupo associado ao arquivo não tenha permissões.
+- Os demais usuários também não tenham permissões.
 
 ---
 
