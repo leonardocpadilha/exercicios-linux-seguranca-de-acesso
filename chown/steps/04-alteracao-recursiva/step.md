@@ -2,6 +2,7 @@
 
 Você avançou na rotina do suporte técnico da UTFPR e agora ficou encarregado de reestruturar os diretórios compartilhados do servidor de arquivos. O coordenador da equipe solicitou ajustes na propriedade e no grupo de pastas que contêm múltiplos arquivos e subdiretórios.
 
+---
 
 # SITUAÇÃO-PROBLEMA 04
 
@@ -17,5 +18,5 @@ O coordenador determinou que a conta `pesquisador` passe a ser proprietária de 
 1. Inspecione a estrutura do diretório `/dados/projetos/pesquisa_aplicada/` e verifique a propriedade atual do diretório e dos arquivos internos.
 2. Identifique qual opção *(flag)* permite aplicar a mudança de forma recursiva em toda a árvore de diretórios.
 3. Identifique qual opção *(flag)* permite exibir em modo detalhado uma mensagem de confirmação para cada arquivo e diretório alterado.
-4. Monte e execute o comando que altere o proprietário de todo o diretório e seu conteúdo para `pesquisador`, exibindo a saída detalhada no terminal.
+4. Monte e execute o comando que altere o proprietário de todo o diretório e seu conteúdo interno para `pesquisador`, e que exiba todos os itens processados durante a execução no terminal.
 5. Inspecione os subdiretórios internos para confirmar que a propriedade de todo o conteúdo foi atualizada com sucesso.
