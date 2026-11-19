@@ -5,5 +5,5 @@ O diretório `/dados/monitores` passa por verificações periódicas. O supervis
 ## Mão na Massa:
 
 1. Verifique as propriedades atuais dos arquivos em `/dados/monitores`.
-2. Execute a alteração de grupo para `tecnicos` no diretório correto de maneira direta e silenciosa.
-3. Utilize o comando de verificação para validar se o grupo de todos os arquivos foi devidamente atualizado.
+2. Execute a alteração de grupo para `tecnicos` no diretório correto de maneira direta.
+3. Valide se o grupo de todos os arquivos foi devidamente atualizado.
