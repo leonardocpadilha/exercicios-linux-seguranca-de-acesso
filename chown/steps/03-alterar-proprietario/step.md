@@ -1,6 +1,6 @@
 # SITUAÇÃO-PROBLEMA 03
 
-O arquivo `inventario.txt`, localizado no diretório `/dados/suporte/`, por um usuário desconhecido. Entretanto, o funcionário Pedro ficou responsável por atualizar as informações desse inventário e agora precisa ser o proprietário do arquivo.
+O arquivo `inventario.txt`, localizado no diretório `/dados/suporte/`, foi criado por um usuário desconhecido. Entretanto, o funcionário Pedro ficou responsável por atualizar as informações desse inventário e agora precisa ser o proprietário do arquivo.
 
 ## Mão na Massa:
 
