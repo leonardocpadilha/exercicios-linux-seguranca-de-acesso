@@ -7,6 +7,6 @@ Como a grande maioria dos arquivos já está configurada corretamente, o supervi
 ## Mão na Massa:
 
 1. Inspecione o conteúdo do diretório `/dados/academico/` para observar que alguns arquivos pertencem a usuários e grupos diversos.
-2. Dentre as opções do comando de alteração de propriedade, identifique a opção *(flag)* que reporta apenas modificações efetivas no terminal.
-3. Escreva e execute um único comando para definir o proprietário `coordenacao` e o grupo `professores` em todos os arquivos e diretórios existentes dentro de `/dados/academico/`, de modo que o terminal exiba mensagens apenas para os itens que foram de fato alterados.
+2. Identifique a opção *(flag)* que reporta apenas modificações efetivas no terminal.
+3. Escreva e execute um único comando para definir o proprietário `coordenacao` e o grupo `professores` em todos os arquivos e diretórios existentes dentro de `/dados/academico/`, incluindo o diretório principal, de modo que o terminal exiba mensagens apenas para os itens que foram de fato alterados.
 4. Verfique a listagem do diretório e confirme que as alterações foram registradas.
