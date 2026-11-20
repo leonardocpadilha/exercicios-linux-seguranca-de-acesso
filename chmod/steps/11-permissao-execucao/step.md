@@ -1,6 +1,6 @@
 # SITUAÇÃO-PROBLEMA 11
 
-Você criou o script `testar_conexao.sh` no diretório `/dados/laboratorio/` para automatizar um teste prático durante a aula de Redes. No entanto, ao tentar executar o comando ./testar_conexao.sh, o terminal exibiu a mensagem *"Permission denied"* (Permissão Negada). Ao checar os detalhes do arquivo, você notou que ele foi salvo sem a permissão de execução.
+Você criou o script `testar_conexao.sh` no diretório `/dados/laboratorio/` para automatizar um teste prático durante a aula de Redes. No entanto, ao tentar executar o comando `./testar_conexao.sh`, o terminal exibiu a mensagem *"Permission denied"* (Permissão Negada). Ao checar os detalhes do arquivo, você notou que ele foi salvo sem a permissão de execução.
 
 ## Antes de Começar:
 
