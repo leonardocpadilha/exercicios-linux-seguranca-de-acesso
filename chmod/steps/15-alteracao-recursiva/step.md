@@ -9,7 +9,7 @@ O supervisor determinou a seguinte política de segurança urgente: toda a estru
 1. Inspecione as permissões atuais do diretório `/dados/projetos/tcc_submissoes` e de todo o seu conteúdo interno.
 2. Calcule o **valor octal** correto para a regra definida anteriormente.
 3. Execute o comando de alteração de permissões combinando:
-* A opção *(flag)* de aplicação recursiva.
-* A opção *(flag)* que reporta apenas modificações efetivas.
-* O valor octal calculado.
+   * A opção *(flag)* de aplicação recursiva.
+   * A opção *(flag)* que reporta apenas modificações efetivas.
+   * O valor octal calculado.
 4. Verifique no terminal se apenas os arquivos corrigidos foram exibidos na saída.
