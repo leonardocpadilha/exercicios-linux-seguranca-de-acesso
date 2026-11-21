@@ -1,8 +1,7 @@
 ## CONTINUANDO...
 
----
-
-Você avançou na rotina do suporte técnico da UTFPR e agora precisa aplicar políticas de acesso mais refinadas no servidor de arquivos. A coordenação solicitou ajustes específicos de segurança, exigindo o uso de notação simbólica para regras combinadas e notação octal recursiva para proteger a privacidade de diretórios inteiros.
+Você avançou na rotina do suporte técnico da UTFPR e agora precisa aplicar políticas de acesso mais refinadas no servidor de arquivos. A coordenação solicitou ajustes específicos de segurança, exigindo o uso de notação octal e recursiva para proteger a privacidade de diretórios inteiros.
+<br>
 
 # SITUAÇÃO-PROBLEMA 14
 
