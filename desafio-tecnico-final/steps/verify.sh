@@ -93,7 +93,7 @@ verificar_conteudo \
 
 verificar_conteudo \
     "$BASE/documentacao/orientacoes.txt" \
-    "Finalidade: Armazenamento das orientações gerais do projeto." \
+    "Finalidade: Armazenamento das orientações gerais do projeto" \
     "Conteúdo de orientacoes.txt: finalidade"
 
 # 3. Relatório técnico

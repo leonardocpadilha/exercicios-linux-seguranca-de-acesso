@@ -1,9 +1,5 @@
 # DESAFIO TÉCNICO FINAL
 
-## Organização e controle de acesso aos arquivos de um projeto acadêmico
-
-### Contexto
-
 A equipe de TI da UTFPR recebeu uma solicitação para organizar os arquivos de um projeto de pesquisa chamado **Pesquisa Aplicada**.
 
 O projeto conta com a participação de professores, pesquisadores e técnicos, que precisam compartilhar documentos e materiais. Entretanto, cada participante deve ter acesso apenas aos recursos necessários para realizar suas atividades.
@@ -12,7 +8,7 @@ Durante uma verificação inicial, foram identificados problemas na organizaçã
 
 Você é o técnico de TI responsável por realizar essa organização.
 
-Sua tarefa é atender às solicitações da equipe, corrigindo as configurações existentes e criando os recursos necessários. Ao final, todos os arquivos e diretórios deverão apresentar os proprietários, grupos e permissões correspondentes às necessidades descritas.
+Sua tarefa é atender às solicitações da equipe, corrigindo as configurações existentes e criando os recursos necessários. Ao final, todos os arquivos e diretórios deverão apresentar os proprietários, grupos e permissões correspondentes às necessidades descritas.<br><br>
 
 ---
 
@@ -26,12 +22,12 @@ A equipe precisa de um diretório chamado `documentacao`, localizado em:
 
 Esse diretório será utilizado para armazenar os documentos gerais do projeto. Dentro dele, deverá ser criado o arquivo `orientacoes.txt`, com o seguinte conteúdo:
 
-- Projeto: Pesquisa Aplicada.
-- Instituição: UTFPR.
-- Responsável: Pesquisador.
-- Finalidade: Armazenamento das orientações gerais do projeto.
+- Projeto: Pesquisa Aplicada
+- Instituição: UTFPR
+- Responsável: Pesquisador
+- Finalidade: Armazenamento das orientações gerais do projeto
 
-Tanto o diretório quanto o arquivo deverão ter como proprietário o usuário `pesquisador` e estar associados ao grupo `professores`.
+Tanto o diretório quanto o arquivo deverão ter como proprietário o usuário `pesquisador` e estar associados ao grupo `professores`.<br><br>
 
 #### 2. Compartilhamento dos documentos
 
@@ -41,7 +37,7 @@ Configure as permissões do diretório e do arquivo para atender às seguintes c
 
 - O usuário `pesquisador` deverá conseguir acessar o diretório, consultar os documentos e modificá-los.
 - Os usuários pertencentes ao grupo `professores` deverão conseguir acessar o diretório e consultar os documentos, mas não poderão modificá-los.
-- Os demais usuários não deverão ter nenhum acesso ao diretório ou aos documentos.
+- Os demais usuários não deverão ter nenhum acesso ao diretório ou aos documentos.<br><br>
 
 #### 3. Acesso ao relatório técnico
 
@@ -59,7 +55,7 @@ As permissões deverão garantir que:
 - Os integrantes do grupo `tecnicos` consigam apenas ler o arquivo.
 - Os demais usuários não tenham acesso ao arquivo.
 
-**Atenção:** a consulta ao conteúdo deverá ser realizada sem utilizar `sudo` para executar o comando `cat`.
+**Atenção:** a consulta ao conteúdo deverá ser realizada sem utilizar `sudo` para executar o comando `cat`.<br><br>
 
 #### 4. Materiais de uso dos técnicos
 
@@ -72,7 +68,7 @@ Tanto o diretório quanto o arquivo deverão ter como proprietário o usuário `
 Configure as permissões para que:
 
 - O usuário `suporte` e os integrantes do grupo `tecnicos` consigam acessar o diretório, consultar os materiais e modificá-los.
-- Os demais usuários não tenham acesso ao diretório ou ao arquivo.
+- Os demais usuários não tenham acesso ao diretório ou ao arquivo.<br><br>
 
 #### 5. Proteção dos documentos administrativos
 
@@ -86,7 +82,7 @@ Faça com que o usuário `coordenacao` seja o proprietário do arquivo e configu
 
 - O usuário `coordenacao` possa ler e modificar o conteúdo.
 - O grupo associado ao arquivo não tenha permissões.
-- Os demais usuários também não tenham permissões.
+- Os demais usuários também não tenham permissões.<br><br>
 
 ---
 
