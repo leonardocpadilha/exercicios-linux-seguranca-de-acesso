@@ -8,7 +8,9 @@ Durante uma verificação inicial, foram identificados problemas na organizaçã
 
 Você é o técnico de TI responsável por realizar essa organização.
 
-Sua tarefa é atender às solicitações da equipe, corrigindo as configurações existentes e criando os recursos necessários. Ao final, todos os arquivos e diretórios deverão apresentar os proprietários, grupos e permissões correspondentes às necessidades descritas.<br><br>
+Sua tarefa é atender às solicitações da equipe, corrigindo as configurações existentes e criando os recursos necessários. Ao final, todos os arquivos e diretórios deverão apresentar os proprietários, grupos e permissões correspondentes às necessidades descritas.
+
+*Lembre-se: o objetivo não é apenas executar comandos sem apresentar erros, mas garantir que cada participante tenha exatamente o nível de acesso necessário para realizar suas atividades, sem conceder permissões desnecessárias.*<br><br>
 
 ---
 
@@ -49,11 +51,7 @@ Primeiro, tente visualizar o conteúdo desse arquivo. Caso não consiga realizar
 
 O arquivo deverá ter como proprietário o usuário `suporte` e estar associado ao grupo `tecnicos`.
 
-As permissões deverão garantir que:
-
-- O usuário `suporte` consiga ler e modificar o arquivo.
-- Os integrantes do grupo `tecnicos` consigam apenas ler o arquivo.
-- Os demais usuários não tenham acesso ao arquivo.
+Para definir as permissões de acesso desse arquivo, utilize obrigatoriamente a *__flag__* que permite copiar as permissões de outro arquivo como referência, tomando como modelo o arquivo `orientacoes.txt`, localizado em `/dados/projetos/pesquisa_aplicada/documentacao/`.
 
 **Atenção:** a consulta ao conteúdo deverá ser realizada sem utilizar `sudo` para executar o comando `cat`.<br><br>
 
@@ -91,5 +89,3 @@ Faça com que o usuário `coordenacao` seja o proprietário do arquivo e configu
 Ao concluir as solicitações, confira a organização dos diretórios, os proprietários, os grupos e as permissões dos arquivos envolvidos.
 
 Verifique também se os acessos correspondem às necessidades descritas pela equipe. Quando solicitado a consultar um documento, faça isso utilizando o usuário com o qual você está conectado, sem recorrer ao `sudo` para contornar uma configuração incorreta de permissões.
-
-*Lembre-se: o objetivo não é apenas executar comandos sem apresentar erros, mas garantir que cada participante tenha exatamente o nível de acesso necessário para realizar suas atividades, sem conceder permissões desnecessárias.*
