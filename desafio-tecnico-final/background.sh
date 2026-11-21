@@ -345,4 +345,7 @@ chmod 644 /dados/projetos/pesquisa_aplicada/orcamento.txt
 # ==========================================
 # 6. CONFIGURAÇÃO FINAL DO TERMINAL DO ALUNO
 # ==========================================
+# Limpa o terminal assim que o shell interativo do usuário suporte carregar
+echo "clear" >> /home/suporte/.bashrc
+
 touch /tmp/setup_done
