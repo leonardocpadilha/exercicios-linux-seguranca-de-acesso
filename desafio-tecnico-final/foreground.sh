@@ -6,4 +6,4 @@ while [ ! -f /tmp/setup_done ]; do
 done
 
 # Inicia o terminal como usuário suporte
-exec su - suporte
+exec su - suporte -c "clear; exec bash"
