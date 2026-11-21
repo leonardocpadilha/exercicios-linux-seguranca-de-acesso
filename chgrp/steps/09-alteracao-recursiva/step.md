@@ -1,6 +1,6 @@
 ## CONTINUANDO...
 
-Em um ambiente universitário, muitos recursos são mantidos colaborativamente por setores inteiros. Você avançou nas suas tarefas mas ainda precisa garantir que os arquivos e diretórios pertençam aos grupos corretos, ajustando as permissões de equipe de forma pontual ou em lote.
+Em um ambiente universitário, muitos recursos são mantidos colaborativamente por setores inteiros. Você avançou nas suas tarefas mas ainda precisa garantir que os arquivos e diretórios pertençam aos grupos corretos, ajustando as permissões de equipe de forma pontual ou em lote.<br><br>
 
 ---
 
