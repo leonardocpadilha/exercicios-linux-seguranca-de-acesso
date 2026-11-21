@@ -12,4 +12,8 @@ Você concluiu o Desafio Técnico Final e encerrou esta etapa de estudos sobre s
 ###
 Espero que todo esse material tenha ajudado você a compreender um pouco mais do universo Linux. Lembre-se que o conhecimento é construído passo a passo. Desejo que as ideias e conteúdos deste material didático sirvam de base para grandes conquistas no seu caminho.
 
+<p>
+  <img src="../assets/tuxjedi.png" width="200" alt="Mascote Linux">
+</p>
+
 #### *May The Force Be With You. Always!*
