@@ -293,4 +293,7 @@ chmod -R 777 /dados/projetos/tcc_submissoes
 # ==========================================
 # 5. CONFIGURAÇÃO FINAL DO TERMINAL DO ALUNO
 # ==========================================
+# Limpa o terminal assim que o shell interativo do usuário suporte carregar
+echo "clear" >> /home/suporte/.bashrc
+
 touch /tmp/setup_done
