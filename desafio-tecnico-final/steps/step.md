@@ -37,9 +37,9 @@ Os professores precisam consultar os documentos armazenados em `documentacao`, m
 
 Configure as permissões do diretório e do arquivo para atender às seguintes condições:
 
-- O usuário `pesquisador` deverá conseguir acessar o diretório, consultar os documentos e modificá-los.
-- Os usuários pertencentes ao grupo `professores` deverão conseguir acessar o diretório e consultar os documentos, mas não poderão modificá-los.
-- Os demais usuários não deverão ter nenhum acesso ao diretório ou aos documentos.<br><br>
+- O usuário `pesquisador` deverá conseguir acessar o diretório, consultar e modificar o arquivo.
+- Os usuários pertencentes ao grupo `professores` deverão conseguir acessar o diretório e consultar o arquivo, mas não poderão modificá-lo.
+- Os demais usuários não deverão ter nenhum acesso ao diretório ou ao arquivo.<br><br>
 
 #### 3. Acesso ao relatório técnico
 
